@@ -1,0 +1,37 @@
+alert("Bem Vindo(a) ao Jogo da Recompensa");
+
+let piratas = ["Gol D Roger", "Barba Branca", "Kaido", "Big Mom", "Shanks", "Barba Negra", "Mihalk", "Buggy", "Luffy", "Crocodile"];
+
+let recompensas = [5500000000, 5000000000, 4600000000, 4400000000, 4000000000, 3900000000, 3600000000, 3200000000, 3000000000, 2000000000];
+
+const numeroAleatorio = Math.floor(Math.random() * 10);
+
+let palpite;
+
+palpite = parseInt(prompt(`Qual a recompensa atual aproximada de ${piratas[numeroAleatorio]}?`));
+
+pirata(numeroAleatorio);
+
+function pirata(numeroAleatorio) {
+
+while (palpite != recompensas[numeroAleatorio]) {
+    
+    if (palpite < recompensas[numeroAleatorio]) {
+
+    alert(`O valor correto é MAIOR que ${palpite} Berries! Tente Novamente!`);
+
+        palpite = parseInt(prompt(`Qual a recompensa atual aproximada de ${piratas[numeroAleatorio]}?`));
+    
+    } else if (palpite > recompensas[numeroAleatorio]){
+
+    alert(`O valor correto é MENOR que ${palpite} Berries!  Tente Novamente!`);
+
+        palpite = parseInt(prompt(`Qual a recompensa atual aproximada de ${piratas[numeroAleatorio]}?`));
+    }
+}
+
+if (palpite == recompensas[numeroAleatorio]) {
+
+    alert('PARABÉNS! Você acertou!');
+}
+}
